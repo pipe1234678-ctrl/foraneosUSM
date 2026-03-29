@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foráneos USM</title>
+    <style>
+        /* Paleta de colores */
+        :root {
+            --primary-yellow: #ffb703;
+            --primary-blue: #4361ee;
+            --white: #ffffff;
+            --black: #2b2d42;
+            --gray: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: var(--gray);
+            color: var(--black);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor principal que simula el móvil */
+        .app-container {
+            width: 100%;
+            max-width: 480px; 
+            background-color: var(--white);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Vistas (Pantallas) */
+        .view {
+            display: none; 
+            padding: 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+        .view.active {
+            display: block; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tipografía y Textos */
+        h1, h2 {
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            color: var(--black);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Elementos UI (Inputs y Botones) */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.3s, transform 0.1s;
+            margin-bottom: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #324bd9;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-yellow {
+            background-color: var(--primary-yellow);
+            color: var(--black);
+        }
+
+        .btn-yellow:hover {
+            background-color: #e5a400;
+        }
+        
+        .btn-back {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            margin-top: 2rem;
+        }
+
+        /* Grillas para los menús */
+        .grid-menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .grid-item {
+            background-color: var(--gray);
+            border: 2px solid #eee;
+            border-radius: 12px;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
+        }
+
+        .grid-item:hover {
+            background-color: var(--primary-yellow);
+            border-color: var(--primary-yellow);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos específicos para vistas especiales */
+        #view-login {
+            background-color: var(--primary-yellow);
+            min-height: 100vh;
+        }
+        #view-login h1 {
+            color: var(--black);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        #view-login .login-box {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .malla-placeholder {
+            background-color: #e9ecef;
+            border: 3px dashed #ced4da;
+            border-radius: 12px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            color: #6c757d;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <section id="view-login" class="view active">
+        <h1>Foráneos USM</h1>
+        <h2 style="color: white; font-size: 1.5rem; text-transform: none;">¡Bienvenido de nuevo!</h2>
+        <div class="login-box">
+            <div class="form-group">
+                <label>Carrera</label>
+                <input type="text" id="carreraInput" placeholder="Ej: Ing. Civil Informática">
+            </div>
+            <div class="form-group">
+                <label>Región de procedencia</label>
+                <input type="text" placeholder="Ej: Coquimbo">
+            </div>
+            <div class="form-group">
+                <label>Hobbies</label>
+                <input type="text" placeholder="Ej: Fútbol, Videojuegos">
+            </div>
+            <button class="btn" onclick="navigateTo('view-objetivos')">Iniciar sesión</button>
+        </div>
+    </section>
+
+    <section id="view-objetivos" class="view">
+        <h1>Foráneos USM</h1>
+        <h2 class="subtitle">¿Cuál es nuestro objetivo?</h2>
+        <p>Tenemos 2 objetivos que son:</p>
+        <ol style="margin-left: 1.5rem; margin-bottom: 2rem; line-height: 1.6;">
+            <li style="margin-bottom: 1rem;">Recopilar toda la información y accesos directos que pueda necesitar un alumno cualquiera de la USM durante su vida académica, ya sea recopilación de correos de contacto de profesores, correos de ayuda, material académico, accesos directos a aula, siga, sireb, etc. Todo para simplificar la búsqueda.</li>
+            <li>Un apartado donde estudiantes de región puedan conocerse, entregarse tips y consejos, apoyarse mutuamente, etc.</li>
+        </ol>
+        <button class="btn btn-yellow" onclick="navigateTo('view-secciones')">Inicio</button>
+    </section>
+
+    <section id="view-secciones" class="view">
+        <h1>Secciones</h1>
+        <div class="grid-menu">
+            <div class="grid-item" onclick="navigateTo('view-contactos')">Contactos</div>
+            <div class="grid-item" onclick="navigateTo('view-paginas')">Páginas importantes</div>
+            <div class="grid-item" onclick="navigateTo('view-estudio')">Estudio y horario</div>
+            <div class="grid-item" onclick="navigateTo('view-comunidad')">Comunidad USM</div>
+            <div class="grid-item" onclick="navigateTo('view-malla')">Malla</div>
+            <div class="grid-item" onclick="navigateTo('view-foraneos-foro')">Foráneos</div>
+        </div>
+        <button class="btn btn-back" onclick="navigateTo('view-objetivos')">Volver a Objetivos</button>
+    </section>
+
+    <section id="view-contactos" class="view">
+        <h1>Contactos</h1>
+        <div class="grid-menu">
+            <div class="grid-item" onclick="window.open('https://arquitectura.usm.cl/departamento/academicos-y-docentes/')">Dep. Arquitectura</div>
+            <div class="grid-item" onclick="window.open('https://defider.usm.cl/docentes/')">Dep. Educación física</div>
+            <div class="grid-item" onclick="window.open('https://obrasciviles.usm.cl/quienes-somos/')">Dep. Construcción civil</div>
+            <div class="grid-item" onclick="window.open('https://obrasciviles.usm.cl/quienes-somos/')">Dep. Ing civil</div>
+            <div class="grid-item" onclick="window.open('https://iqa.usm.cl/quienes-somos/')">Dep. Ing civil química</div>
+            <div class="grid-item" onclick="window.open('https://iqa.usm.cl/quienes-somos/')">Dep. Ing civil ambiental</div>
+            <div class="grid-item" onclick="window.open('https://metalurgia.usm.cl/quienes-somos/academicos/')">Dep. Ing civil minas</div>
+            <div class="grid-item" onclick="window.open('https://metalurgia.usm.cl/quienes-somos/academicos/')">Dep. Ing civil metalúrgica</div>
+            <div class="grid-item" onclick="window.open('https://eli.usm.cl/departamento/#quienes')">Dep. Ing civil eléctrica</div>
+            <div class="grid-item" onclick="window.open('https://electronica.usm.cl/personas/#academicos')">Dep. Ing civ electrónica</div>
+            <div class="grid-item" onclick="window.open('https://fisica.usm.cl/departamento/academicos-y-docentes/')">Dep. Física</div>
+            <div class="grid-item" onclick="window.open('https://www.industrias.usm.cl/quienes-somos/academicos-y-docentes/')">Dep. Ing civ industrial</div>
+            <div class="grid-item" onclick="window.open('https://informatica.usm.cl/quienes-somos/')">Dep. Ing civ informática</div>
+            <div class="grid-item" onclick="window.open('https://matematica.usm.cl/personas/')">Dep. de Matemática</div>
+            <div class="grid-item" onclick="window.open('https://comercial.usm.cl/nosotros/')">Dep. Ing comercial</div>
+            <div class="grid-item" onclick="window.open('https://www.aca.cl/personas/')">Dep. Aeronáutica</div>
+            <div class="grid-item" onclick="window.open('https://www.did.usm.cl/departamento/')">Dep. Ing en diseño</div>
+            <div class="grid-item" onclick="window.open('https://dima.usm.cl/nosotros/')">Dep. Ing diseño y manufactura</div>
+            <div class="grid-item" onclick="window.open('https://telematica.usm.cl/personas/')">Dep. Ing civ telemática</div>
+            <div class="grid-item" onclick="window.open('https://mecanica.usm.cl/quienes-somos/')">Dep. Ing civ mecánica</div>
+        </div>
+        <button class="btn btn-back" onclick="navigateTo('view-secciones')">Volver al Menú</button>
+    </section>
+
+    <section id="view-paginas" class="view">
+        <h1>Páginas Importantes</h1>
+        <div class="grid-menu">
+            <div class="grid-item" onclick="window.open('https://sireb.usm.cl', '_blank')">SIREB</div>
+            <div class="grid-item" onclick="window.open('https://autoservicio.usm.cl', '_blank')">Portal autoservicio</div>
+            <div class="grid-item" onclick="window.open('https://siga.usm.cl', '_blank')">SIGA</div>
+            <div class="grid-item" onclick="window.open('https://aula.usm.cl', '_blank')">Aula</div>
+            <div class="grid-item" onclick="window.open('https://biblioteca.usm.cl', '_blank')">Biblioteca USM</div>
+            <div class="grid-item" onclick="window.open('https://pasaporte.usm.cl', '_blank')">Pasaporte USM</div>
+        </div>
+        <button class="btn btn-back" onclick="navigateTo('view-secciones')">Volver al Menú</button>
+    </section>
+
+    <section id="view-estudio" class="view">
+        <h1>Estudio y horario</h1>
+        <div class="grid-menu" style="grid-template-columns: 1fr;">
+            <div class="grid-item" onclick="window.open('https://alviniscrack.github.io/horario-usm/')">Página para hacer horarios</div>
+            <div class="grid-item" onclick="window.open('https://linktr.ee/ramos.usm')">Linktree ramos</div>
+            <div class="grid-item" onclick="window.open('https://tr.ee/w68R8HET4E')">Almacén camello</div>
+        </div>
+        <button class="btn btn-back" onclick="navigateTo('view-secciones')">Volver al Menú</button>
+    </section>
+
+    <section id="view-comunidad" class="view">
+        <h1>Comunidad USM</h1>
+        <div class="grid-menu" style="grid-template-columns: 1fr;">
+            <div class="grid-item" onclick="window.open('https://discord.com/invite/QMeZXvDc2n')">Servidor Discord</div>
+            <div class="grid-item" onclick="window.open('https://www.instagram.com/feutfsm?igsh=bndzNDFhYmxqczQ=')">Federación estudiantes CC</div>
+            <div class="grid-item" onclick="navigateTo('view-centros')">Centros de alumnos</div>
+        </div>
+        <button class="btn btn-back" onclick="navigateTo('view-secciones')">Volver al Menú</button>
+    </section>
+
+    <section id="view-malla" class="view">
+        <h1>Malla Carrera</h1>
+        <div id="contenedorMalla" class="malla-placeholder">
+            Foto malla de la carrera seleccionada
+        </div>
+        <button class="btn btn-back" onclick="navigateTo('view-secciones')">Volver al Menú</button>
+    </section>
+
+    <section id="view-centros" class="view">
+        <h1>Centros de Alumnos</h1>
+        <div class="grid-menu">
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/caa.eli?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Eléctrica</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/caaicom?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Comercial</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/caaicusm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Ing civil</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/ceemat.usm.cc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Ing civil matemática</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/ceeinf?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Informática</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/caaidp.cc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Diseño de productos</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/cee.amb?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Ambiental</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/ceeicbt.usm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Civil Biotecnología</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/cee._dfis?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Departamento física</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/ceemet.utfsm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Civil metalúrgica</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/cee.icq.usm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Civil Química</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/ceearq.utfsm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Arquitectura</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/caacc_usm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Construcción civil</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/caamec.usm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Mecánica</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/cee.elo?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Electrónica</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/ceeind_usm?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Civil industrial</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/cee_icpc?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Plan común</div>
+             <div class="grid-item" onclick="window.open('https://www.instagram.com/ceetel?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==')">Civil Telemática</div>
+        </div>
+        <button class="btn btn-back" onclick="navigateTo('view-comunidad')">Volver a Comunidad USM</button>
+    </section>
+
+    <section id="view-foraneos-foro" class="view">
+        <h1>Foráneos USM</h1>
+        <div class="grid-menu" style="grid-template-columns: 1fr;">
+            <div class="grid-item">Foro</div>
+            <div class="grid-item">Discord</div>
+            <div class="grid-item">Whatsapp</div>
+        </div>
+        <button class="btn btn-back" onclick="navigateTo('view-secciones')">Volver al Menú</button>
+    </section>
+
+</div>
+
+<script>
+    function navigateTo(targetViewId) {
+        const views = document.querySelectorAll('.view');
+        views.forEach(view => {
+            view.classList.remove('active');
+        });
+
+        const targetView = document.getElementById(targetViewId);
+        if (targetView) {
+            targetView.classList.add('active');
+            window.scrollTo(0, 0); 
+        }
+
+        // Si navegamos a la vista de la malla, cargamos la imagen correspondiente
+        if (targetViewId === 'view-malla') {
+            cargarMalla();
+        }
+    }
+
+    function cargarMalla() {
+        // 1. Obtenemos el input de la carrera, lo pasamos a minúsculas y quitamos tildes
+        let inputElement = document.getElementById('carreraInput');
+        if (!inputElement) return; // Validación por seguridad
+        
+        let carreraInput = inputElement.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        let contenedor = document.getElementById('contenedorMalla');
+
+        // 2. Lógica para asignar la imagen correcta
+        let imagenUrl = "";
+
+        if (carreraInput.includes("informatica")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-INFORMATICA_MALLA.png"; 
+        } else if (carreraInput.includes("electrica")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-ELECTRICA_MALLA.png";
+        } else if (carreraInput.includes("mecanica")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/09/INGENIERI%CC%81A-CIVIL-MECA%CC%81NICA.webp";
+        } else if (carreraInput.includes("comercial")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/08/Ingenieri%CC%81a_Comercial_2025_V3-1.webp";
+        } else if (carreraInput.includes("arquitectura")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/09/ARQUI.webp";
+        }  else if (carreraInput.includes("electronica")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-ELECTRONICA_MALLA.png";
+        }  else if (carreraInput.includes("construccion")) {
+            imagenUrl = "http://obrasciviles.usm.cl/wp-content/uploads/2022/11/MallaConsruccion-1024x613.jpg";
+        }  else if (carreraInput.includes("ingenieria civil")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/09/CIVIL.webp";
+        }  else if (carreraInput.includes("quimica")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-QUIMICA_MALLA.png";
+        }  else if (carreraInput.includes("ambiental")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-AMBIENTAL.png";
+        }  else if (carreraInput.includes("minas")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-DE-MINAS_MALLA.png";
+        }  else if (carreraInput.includes("metalurgica")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2024/10/INGENIERIA-CIVIL-METALURGICA-1.png";
+        }  else if (carreraInput.includes("fisica")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-FISICA_MALLA.png";
+        }  else if (carreraInput.includes("industrial")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-INDUSTRIAL_MALLA.png";
+        }  else if (carreraInput.includes("matematica")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2024/10/INGENIERIA-CIVIL-MATEMATICA-1.png";
+        }  else if (carreraInput.includes("aeronautica")) {
+            imagenUrl = "https://www.google.com/imgres?q=imagen%20de%20no%20se%20encuentran%20datos&imgurl=https%3A%2F%2Fwww.shutterstock.com%2Fimage-vector%2Fsearch-no-result-data-document-260nw-2390017013.jpg&imgrefurl=https%3A%2F%2Fwww.shutterstock.com%2Fes%2Fsearch%2Fno-data-icon&docid=-Hclvwy9mwVLcM&tbnid=x4gLqfm6E44nFM&vet=12ahUKEwir0ZXDsMSTAxXku5UCHYJhJwoQnPAOegQIGBAB..i&w=260&h=280&hcb=2&ved=2ahUKEwir0ZXDsMSTAxXku5UCHYJhJwoQnPAOegQIGBAB";
+        }  else if (carreraInput.includes("diseño")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/09/IDP.webp";
+        }  else if (carreraInput.includes("manufactura")) {
+            imagenUrl = "https://www.google.com/imgres?q=imagen%20de%20no%20se%20encuentran%20datos&imgurl=https%3A%2F%2Fwww.shutterstock.com%2Fimage-vector%2Fsearch-no-result-data-document-260nw-2390017013.jpg&imgrefurl=https%3A%2F%2Fwww.shutterstock.com%2Fes%2Fsearch%2Fno-data-icon&docid=-Hclvwy9mwVLcM&tbnid=x4gLqfm6E44nFM&vet=12ahUKEwir0ZXDsMSTAxXku5UCHYJhJwoQnPAOegQIGBAB..i&w=260&h=280&hcb=2&ved=2ahUKEwir0ZXDsMSTAxXku5UCHYJhJwoQnPAOegQIGBAB";
+        }  else if (carreraInput.includes("telematica")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-TELEMATICA_MALLA.png";
+        }  else if (carreraInput.includes("biotecnologia")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2025/04/INGENIERIA-CIVIL-EN-BIOTECNOLOGIA_MALLA.png";
+        } else if (carreraInput.includes("plan comun")) {
+            imagenUrl = "https://usm.cl/wp-content/uploads/2024/10/INGENIERIA-CIVIL-PLAN-COMUN-3.png";
+        } else {
+            // Si la carrera no está en la lista o el campo está vacío
+            imagenUrl = "https://www.google.com/imgres?q=imagen%20de%20no%20se%20encuentran%20datos&imgurl=https%3A%2F%2Fwww.shutterstock.com%2Fimage-vector%2Fsearch-no-result-data-document-260nw-2390017013.jpg&imgrefurl=https%3A%2F%2Fwww.shutterstock.com%2Fes%2Fsearch%2Fno-data-icon&docid=-Hclvwy9mwVLcM&tbnid=x4gLqfm6E44nFM&vet=12ahUKEwir0ZXDsMSTAxXku5UCHYJhJwoQnPAOegQIGBAB..i&w=260&h=280&hcb=2&ved=2ahUKEwir0ZXDsMSTAxXku5UCHYJhJwoQnPAOegQIGBAB"; 
+        }
+
+        // 3. Quitamos el estilo de "caja vacía" para que la imagen se vea limpia
+        contenedor.style.backgroundColor = "transparent";
+        contenedor.style.border = "none";
+        contenedor.style.padding = "0";
+        contenedor.style.height = "auto";
+
+        // 4. Insertamos la etiqueta <img> en el contenedor
+        contenedor.innerHTML = `<img src="${imagenUrl}" alt="Malla de ${carreraInput}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">`;
+    }
+</script>
+
+</body>
+</html>
